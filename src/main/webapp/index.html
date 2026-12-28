@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitCheck | Aesthetic Capsule Wardrobe Matcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="pill">AI-Free Capsule Stylist</span>
+            <h1>Fit<span>Check</span></h1>
+            <p class="subtitle">Select your aesthetic vibe to curate a head-to-toe outfit formula & color palette.</p>
+        </header>
+
+        <form action="style" method="post" class="card">
+            <label class="section-label">Choose Your Aesthetic Vibe</label>
+            <div class="vibe-grid">
+                <label class="vibe-option">
+                    <input type="radio" name="vibe" value="clean-minimal" required>
+                    <span>Clean Minimalist</span>
+                </label>
+                <label class="vibe-option">
+                    <input type="radio" name="vibe" value="retro-y2k">
+                    <span>Retro Y2K / Street</span>
+                </label>
+                <label class="vibe-option">
+                    <input type="radio" name="vibe" value="campus-chic">
+                    <span>Campus Casual</span>
+                </label>
+                <label class="vibe-option">
+                    <input type="radio" name="vibe" value="evening-date">
+                    <span>Evening & Date Night</span>
+                </label>
+            </div>
+            <button type="submit" class="btn-primary">Curate My Outfit</button>
+        </form>
+
+        <form action="style" method="post" class="card">
+            <h3>Add a New Outfit Formula to Closet</h3>
+            <input type="hidden" name="action" value="add">
+            <div class="input-row">
+                <input type="text" name="title" placeholder="Outfit Name (e.g., Cozy Knit Set)" required>
+                <input type="text" name="pieces" placeholder="Top + Bottom + Shoes + Bag" required>
+            </div>
+            <div class="input-row">
+                <select name="vibe" required>
+                    <option value="clean-minimal">Clean Minimalist</option>
+                    <option value="retro-y2k">Retro Y2K / Street</option>
+                    <option value="campus-chic">Campus Casual</option>
+                    <option value="evening-date">Evening & Date Night</option>
+                </select>
+                <input type="text" name="colors" placeholder="Color Palette (e.g., Cream, Sage, Gold)" required>
+            </div>
+            <button type="submit" class="btn-secondary">Add to Wardrobe</button>
+        </form>
+
+        <div class="footer-link">
+            <a href="style?action=saved">View My Saved Lookbook →</a>
+        </div>
+    </div>
+</body>
+</html>
+
