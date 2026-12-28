@@ -4,15 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FitCheck | Aesthetic Capsule Wardrobe Matcher</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
+    <style>
+        body.dark {
+            background: #121212 !important;
+            color: #f5f5f4 !important;
+        }
+        body.dark h1,
+        body.dark .card h3,
+        body.dark .outfit-title,
+        body.dark .section-label {
+            color: #f5f5f4 !important;
+        }
+        body.dark .subtitle,
+        body.dark .outfit-pieces,
+        body.dark .style-note {
+            color: #a8a29e !important;
+        }
+        body.dark .card {
+            background: #1e1e1e !important;
+            border-color: #2f2f2f !important;
+        }
+        body.dark .vibe-option span,
+        body.dark input[type="text"],
+        body.dark select {
+            background: #181818 !important;
+            border-color: #3a3a3a !important;
+            color: #f5f5f4 !important;
+        }
+        body.dark .vibe-option input:checked + span {
+            border-color: #4ade80 !important;
+            background: rgba(74, 222, 128, 0.12) !important;
+            color: #4ade80 !important;
+        }
+        body.dark .btn-secondary {
+            background: #2c2c2c !important;
+            color: #f5f5f4 !important;
+            border: 1px solid #444 !important;
+        }
+        body.dark .footer-link a,
+        body.dark h1 span,
+        body.dark .pill {
+            color: #4ade80 !important;
+        }
+    </style>
 </head>
 <body>
+    <button type="button" id="theme-toggle" onclick="toggleTheme()"
+        style="position:fixed !important;top:16px !important;right:16px !important;left:auto !important;bottom:auto !important;width:auto !important;height:auto !important;padding:8px 16px !important;border-radius:20px !important;border:1px solid #d6d3d1 !important;background:#fff !important;color:#1c1917 !important;font-size:13px !important;font-weight:600 !important;cursor:pointer !important;box-shadow:0 2px 8px rgba(0,0,0,0.08) !important;z-index:9999 !important;">
+        Dark Mode
+    </button>
+
     <div class="container">
         <header>
             <span class="pill">AI-Free Capsule Stylist</span>
             <h1>Fit<span>Check</span></h1>
-            <p class="subtitle">Select your aesthetic vibe to curate a head-to-toe outfit formula & color palette.</p>
+            <p class="subtitle">Select your aesthetic vibe to curate a head-to-toe outfit formula &amp; color palette.</p>
         </header>
+
+        <form action="style" method="get" class="card" style="display:flex;gap:8px;padding:16px;">
+            <input type="hidden" name="action" value="search">
+            <input type="text" name="q" placeholder="Search outfits, pieces, or colors (e.g., linen, denim)..." style="flex:1;margin:0;">
+            <button type="submit" class="btn-secondary" style="width:auto;padding:0 20px;">Search</button>
+        </form>
 
         <form action="style" method="post" class="card">
             <label class="section-label">Choose Your Aesthetic Vibe</label>
@@ -31,7 +85,7 @@
                 </label>
                 <label class="vibe-option">
                     <input type="radio" name="vibe" value="evening-date">
-                    <span>Evening & Date Night</span>
+                    <span>Evening &amp; Date Night</span>
                 </label>
             </div>
             <button type="submit" class="btn-primary">Curate My Outfit</button>
@@ -45,21 +99,33 @@
                 <input type="text" name="pieces" placeholder="Top + Bottom + Shoes + Bag" required>
             </div>
             <div class="input-row">
-                <select name="vibe" required>
-                    <option value="clean-minimal">Clean Minimalist</option>
-                    <option value="retro-y2k">Retro Y2K / Street</option>
-                    <option value="campus-chic">Campus Casual</option>
-                    <option value="evening-date">Evening & Date Night</option>
-                </select>
+                <input type="text" name="vibe" placeholder="Category (e.g., Festive Glam)" required>
                 <input type="text" name="colors" placeholder="Color Palette (e.g., Cream, Sage, Gold)" required>
             </div>
             <button type="submit" class="btn-secondary">Add to Wardrobe</button>
         </form>
 
         <div class="footer-link">
-            <a href="style?action=saved">View My Saved Lookbook →</a>
+            <a href="style?action=browse">Browse All Categories</a> &nbsp;|&nbsp;
+            <a href="style?action=saved">View My Saved Lookbook &rarr;</a>
         </div>
     </div>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        function applyTheme(isDark) {
+            document.body.classList.toggle('dark', isDark);
+            btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            btn.style.setProperty('background', isDark ? '#2a2a2a' : '#fff', 'important');
+            btn.style.setProperty('color', isDark ? '#f5f5f4' : '#1c1917', 'important');
+            btn.style.setProperty('border-color', isDark ? '#444' : '#d6d3d1', 'important');
+        }
+        applyTheme(localStorage.getItem('fitcheck-theme') === 'dark');
+        function toggleTheme() {
+            const isDark = !document.body.classList.contains('dark');
+            localStorage.setItem('fitcheck-theme', isDark ? 'dark' : 'light');
+            applyTheme(isDark);
+        }
+    </script>
 </body>
 </html>
-

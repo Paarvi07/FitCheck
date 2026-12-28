@@ -6,34 +6,34 @@
 }
 
 body {
-    background: #faf9f6;
+    background: #fafaf9;
     color: #1c1917;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     padding: 40px 20px;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .container {
     width: 100%;
-    max-width: 700px;
+    max-width: 720px;
 }
 
 header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .pill {
     display: inline-block;
     padding: 4px 12px;
-    border-radius: 20px;
+    border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 600;
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: rgba(22, 101, 52, 0.1);
+    color: #166534;
     margin-bottom: 10px;
-    letter-spacing: 0.4px;
 }
 
 h1 {
@@ -43,13 +43,13 @@ h1 {
 }
 
 h1 span {
-    color: #2e7d32;
+    color: #166534;
 }
 
 .subtitle {
     color: #57534e;
-    margin-top: 6px;
-    font-size: 0.98rem;
+    margin-top: 8px;
+    font-size: 0.96rem;
 }
 
 .card {
@@ -57,8 +57,8 @@ h1 span {
     border: 1px solid #e7e5e4;
     border-radius: 16px;
     padding: 24px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
 .card h3 {
@@ -68,16 +68,17 @@ h1 span {
 }
 
 .section-label {
+    display: block;
     font-weight: 600;
     font-size: 0.95rem;
-    color: #44403c;
+    color: #1c1917;
 }
 
 .vibe-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    margin: 14px 0 22px;
+    margin: 14px 0 20px;
 }
 
 .vibe-option {
@@ -91,19 +92,20 @@ h1 span {
 .vibe-option span {
     display: block;
     text-align: center;
-    padding: 15px;
-    border: 1.5px solid #e7e5e4;
-    border-radius: 12px;
-    background: #faf9f6;
+    padding: 14px;
+    border: 1px solid #d6d3d1;
+    border-radius: 10px;
+    background: #fafaf9;
     transition: all 0.2s ease;
-    font-weight: 600;
-    color: #292524;
+    font-weight: 500;
+    color: #1c1917;
 }
 
 .vibe-option input:checked + span {
-    border-color: #2e7d32;
-    background: #e8f5e9;
-    color: #2e7d32;
+    border-color: #166534;
+    background: rgba(22, 101, 52, 0.1);
+    color: #166534;
+    font-weight: 600;
 }
 
 .input-row {
@@ -112,59 +114,66 @@ h1 span {
     margin-bottom: 10px;
 }
 
-input[type="text"], select {
+input[type="text"],
+select {
     width: 100%;
     padding: 11px 14px;
-    border-radius: 10px;
+    border-radius: 8px;
     border: 1px solid #d6d3d1;
-    background: #faf9f6;
+    background: #fafaf9;
     color: #1c1917;
     font-size: 0.92rem;
-}
-
-input[type="text"]:focus, select:focus {
     outline: none;
-    border-color: #2e7d32;
 }
 
-.btn-primary, .btn-secondary, .btn-save {
+input[type="text"]:focus,
+select:focus {
+    border-color: #166534;
+}
+
+.btn-primary,
+.btn-secondary {
     width: 100%;
-    padding: 13px;
+    padding: 12px 16px;
     border: none;
     border-radius: 10px;
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s ease;
 }
 
 .btn-primary {
-    background: #2e7d32;
+    background: #166534;
     color: #ffffff;
 }
 
 .btn-secondary {
     background: #1c1917;
     color: #ffffff;
-    margin-top: 4px;
 }
 
-.btn-primary:hover, .btn-secondary:hover {
+.btn-primary:hover,
+.btn-secondary:hover {
     opacity: 0.92;
 }
 
 .btn-save {
     width: auto;
-    padding: 7px 14px;
+    padding: 6px 12px;
     font-size: 0.84rem;
-    background: #faf9f6;
-    color: #2e7d32;
-    border: 1.5px solid #2e7d32;
+    font-weight: 600;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #166534;
+    border: 1px solid #166534;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .btn-save:hover {
-    background: #2e7d32;
-    color: #ffffff;
+    background: rgba(22, 101, 52, 0.08);
 }
 
 .outfit-item {
@@ -172,8 +181,8 @@ input[type="text"]:focus, select:focus {
     justify-content: space-between;
     align-items: center;
     gap: 14px;
-    padding: 16px 0;
-    border-bottom: 1px solid #f5f5f4;
+    padding: 14px 0;
+    border-bottom: 1px solid #e7e5e4;
 }
 
 .outfit-item:last-child {
@@ -181,8 +190,8 @@ input[type="text"]:focus, select:focus {
 }
 
 .outfit-title {
-    font-weight: 700;
-    font-size: 1.02rem;
+    font-weight: 600;
+    font-size: 1rem;
     color: #1c1917;
 }
 
@@ -194,41 +203,42 @@ input[type="text"]:focus, select:focus {
 
 .outfit-colors {
     display: inline-block;
+    font-size: 0.82rem;
+    color: #166534;
     margin-top: 6px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #2e7d32;
-    background: #e8f5e9;
-    padding: 2px 9px;
-    border-radius: 6px;
+    font-weight: 500;
 }
 
 .style-note {
     font-style: italic;
     color: #57534e;
-    margin-bottom: 14px;
-    border-left: 3px solid #2e7d32;
+    margin-bottom: 16px;
+    border-left: 3px solid #166534;
     padding-left: 12px;
+    font-size: 0.92rem;
+}
+
+.toast {
+    background: rgba(22, 101, 52, 0.1);
+    border: 1px solid #166534;
+    color: #166534;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-weight: 500;
     font-size: 0.92rem;
 }
 
 .footer-link {
     text-align: center;
     margin-top: 14px;
+    font-size: 0.92rem;
 }
 
 .footer-link a {
-    color: #2e7d32;
+    color: #166534;
     text-decoration: none;
     font-weight: 600;
 }
 
-.toast {
-    background: #e8f5e9;
-    border: 1px solid #a5d6a7;
-    color: #1b5e20;
-    padding: 14px 18px;
-    border-radius: 12px;
-    margin-bottom: 18px;
-    font-weight: 500;
-}
+.footer
