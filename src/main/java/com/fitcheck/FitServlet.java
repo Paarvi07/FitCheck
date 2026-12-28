@@ -99,11 +99,39 @@ public class FitServlet extends HttpServlet {
         return sb.toString();
     }
 
+    private String headSnippet(String title) {
+        return "<!DOCTYPE html><html><head><meta charset='UTF-8'>"
+             + "<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
+             + "<title>" + title + "</title>"
+             + "<link rel='stylesheet' href='style.css?v=3'>"
+             + "<style>"
+             + "body.dark{background:#121212 !important;color:#f5f5f4 !important;}"
+             + "body.dark h1,body.dark .card h3,body.dark .outfit-title,body.dark .section-label{color:#f5f5f4 !important;}"
+             + "body.dark .subtitle,body.dark .outfit-pieces,body.dark .style-note{color:#a8a29e !important;}"
+             + "body.dark .card{background:#1e1e1e !important;border-color:#2f2f2f !important;}"
+             + "body.dark input[type='text'],body.dark select{background:#181818 !important;border-color:#3a3a3a !important;color:#f5f5f4 !important;}"
+             + "body.dark .outfit-item{border-bottom-color:#2c2c2c !important;}"
+             + "body.dark .color-pill{background:#2a2a2a !important;border-color:#444 !important;color:#e7e5e4 !important;}"
+             + "body.dark .btn-save{background:#1e1e1e !important;color:#4ade80 !important;border-color:#4ade80 !important;}"
+             + "body.dark .footer-link a,body.dark h1 span,body.dark .pill{color:#4ade80 !important;}"
+             + "</style></head><body>";
+    }
+
     private String themeToggleSnippet() {
-        return "<button type='button' id='theme-toggle' class='theme-toggle' onclick='toggleTheme()'>Dark Mode</button>"
+        return "<button type='button' id='theme-toggle' onclick='toggleTheme()' "
+             + "style='position:fixed !important;top:16px !important;right:16px !important;left:auto !important;bottom:auto !important;"
+             + "width:auto !important;height:auto !important;padding:8px 16px !important;border-radius:20px !important;"
+             + "border:1px solid #d6d3d1 !important;background:#fff !important;color:#1c1917 !important;"
+             + "font-size:13px !important;font-weight:600 !important;cursor:pointer !important;box-shadow:0 2px 8px rgba(0,0,0,0.08) !important;z-index:9999 !important;'>"
+             + "Dark Mode</button>"
              + "<script>"
-             + "if(localStorage.getItem('fitcheck-theme')==='dark'){document.body.classList.add('dark');document.getElementById('theme-toggle').textContent='Light Mode';}"
-             + "function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');localStorage.setItem('fitcheck-theme',d?'dark':'light');document.getElementById('theme-toggle').textContent=d?'Light Mode':'Dark Mode';}"
+             + "const btn=document.getElementById('theme-toggle');"
+             + "function applyTheme(d){document.body.classList.toggle('dark',d);btn.textContent=d?'Light Mode':'Dark Mode';"
+             + "btn.style.setProperty('background',d?'#2a2a2a':'#fff','important');"
+             + "btn.style.setProperty('color',d?'#f5f5f4':'#1c1917','important');"
+             + "btn.style.setProperty('border-color',d?'#444':'#d6d3d1','important');}"
+             + "applyTheme(localStorage.getItem('fitcheck-theme')==='dark');"
+             + "function toggleTheme(){const d=!document.body.classList.contains('dark');localStorage.setItem('fitcheck-theme',d?'dark':'light');applyTheme(d);}"
              + "</script>";
     }
 
@@ -272,9 +300,7 @@ public class FitServlet extends HttpServlet {
         resp.setContentType("text/html;charset=UTF-8");
         PrintWriter out = resp.getWriter();
 
-        out.println("<!DOCTYPE html><html><head><meta charset='UTF-8'>");
-        out.println("<title>FitCheck | Edit Outfit</title>");
-        out.println("<link rel='stylesheet' href='style.css'></head><body>");
+        out.println(headSnippet("FitCheck | Edit Outfit"));
         out.println(themeToggleSnippet());
         out.println("<div class='container'><header><span class='pill'>Hibernate Update</span>");
         out.println("<h1>Edit <span>Outfit</span></h1></header><div class='card'>");
@@ -310,9 +336,7 @@ public class FitServlet extends HttpServlet {
         resp.setContentType("text/html;charset=UTF-8");
         PrintWriter out = resp.getWriter();
 
-        out.println("<!DOCTYPE html><html><head><meta charset='UTF-8'>");
-        out.println("<title>FitCheck | All Categories</title>");
-        out.println("<link rel='stylesheet' href='style.css'></head><body>");
+        out.println(headSnippet("FitCheck | All Categories"));
         out.println(themeToggleSnippet());
         out.println("<div class='container'><header><span class='pill'>Live from MySQL</span>");
         out.println("<h1>All <span>Categories</span></h1></header><div class='card'>");
@@ -341,9 +365,7 @@ public class FitServlet extends HttpServlet {
         resp.setContentType("text/html;charset=UTF-8");
         PrintWriter out = resp.getWriter();
 
-        out.println("<!DOCTYPE html><html><head><meta charset='UTF-8'>");
-        out.println("<title>FitCheck | Search: " + query + "</title>");
-        out.println("<link rel='stylesheet' href='style.css'></head><body>");
+        out.println(headSnippet("FitCheck | Search: " + query));
         out.println(themeToggleSnippet());
         out.println("<div class='container'><header><span class='pill'>Hibernate HQL Search</span>");
         out.println("<h1>Search <span>Results</span></h1></header><div class='card'>");
@@ -396,9 +418,7 @@ public class FitServlet extends HttpServlet {
         String displayLabel = formatLabel(vibe);
         String tip = STYLING_TIPS.getOrDefault(vibe, "Mix complementary textures, balance proportions, and add one statement accessory.");
 
-        out.println("<!DOCTYPE html><html><head><meta charset='UTF-8'>");
-        out.println("<title>FitCheck | " + displayLabel + "</title>");
-        out.println("<link rel='stylesheet' href='style.css'></head><body>");
+        out.println(headSnippet("FitCheck | " + displayLabel));
         out.println(themeToggleSnippet());
         out.println("<div class='container'><header>");
         out.println("<span class='pill'>Powered by Hibernate ORM</span>");
@@ -459,9 +479,7 @@ public class FitServlet extends HttpServlet {
         resp.setContentType("text/html;charset=UTF-8");
         PrintWriter out = resp.getWriter();
 
-        out.println("<!DOCTYPE html><html><head><meta charset='UTF-8'>");
-        out.println("<title>FitCheck | Saved Lookbook</title>");
-        out.println("<link rel='stylesheet' href='style.css'></head><body>");
+        out.println(headSnippet("FitCheck | Saved Lookbook"));
         out.println(themeToggleSnippet());
         out.println("<div class='container'><header><span class='pill'>Session Wardrobe</span>");
         out.println("<h1>Saved <span>Lookbook</span></h1></header><div class='card'>");
